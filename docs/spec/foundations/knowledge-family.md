@@ -229,6 +229,17 @@ reference edges → a named walk (service-dependencies.md §6.5).
   discovery avenue and never a provider that realizes anything. A discovered record names its edge
   targets by natural key: `oci_digest`, `purl`, `vulnerability_id` (`correlation_ids`, RHY-007).
 
+- **Whether a vulnerability is exploited in the wild is derived, not stored** (row 174). Severity says
+  how bad a vulnerability could be and not whether attackers use it anywhere. The fact is about the
+  vulnerability and never about the estate: it does not say the estate was attacked. A party other than the advisory
+  says that, a known-exploited catalog or a vendor, and it changes on that party's clock. So the
+  `Vulnerability` record does not carry it (DRV-001). It is the policy fact
+  `vulnerability.exploitation` (`registry/taxonomies/policy-fact.yaml`): computed when the answer is
+  read, from what the sources read report, with the values of the SSVC Exploitation decision point.
+  No report means the fact is absent, and absent is never read as "not exploited". A decision keeps
+  the value it used in its audit snapshot (policy-contract §7.5). The catalog is an Information
+  Provider, as the store is.
+
 - **Edges** are `edge_type: references`. They order nothing, so they stay outside a shutdown or a
   rebuild sort. Read in reverse they answer what an advisory reaches. That path is the `affected`
   walk; `registry/walks.yaml` is its single source and the diagram restates it (service-dependencies.md
